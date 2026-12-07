@@ -1,6 +1,18 @@
 # Wortschatz-Trainer fürs iPhone
 
-Eine mobile Web-App für Wörter, Definitionen und Synonyme. Sie läuft vollständig im Browser und benötigt keinen laufenden Computer oder Python-Server. Die Oberfläche ist auf kleine Displays, insbesondere 375 × 812 Pixel (iPhone X), ausgelegt. Für das iPhone X ist ein aktuelles iOS 16 vorgesehen.
+Eine mobile Web-App für Wörter und Definitionen in thematischen Packungen. Sie läuft vollständig im Browser und benötigt keinen laufenden Computer oder Python-Server. Die Oberfläche ist auf kleine Displays, insbesondere 375 × 812 Pixel (iPhone X), ausgelegt. Für das iPhone X ist ein aktuelles iOS 16 vorgesehen.
+
+## Packungen und Wörterübersicht
+
+Unter **Wörter abfragen** eine Packung auswählen: Nur ihre Wörter werden zufällig abgefragt, ohne unmittelbare Wiederholung. Unter **Alle Wörter ansehen** öffnet eine Packung eine vollständige Liste ihrer Wörter mit Definitionen. Der Synonymbereich einschließlich Daten und API-Endpunkten wurde entfernt.
+
+1. **Arbeit, Wirtschaft & Organisation** – 20 Wörter
+2. **Sprache, Denken & Argumentation** – 20 Wörter
+3. **Gesellschaft, Geschichte & Zusammenleben** – 20 Wörter
+4. **Mensch, Psyche & Verhalten** – 20 Wörter
+5. **Eigenschaften, Wandel & Wirkung** – 15 Wörter
+
+Alle 95 Ausgangswörter sind genau einmal zugeordnet. Eigene oder importierte Zusatzwörter erscheinen automatisch in zusätzlichen Packungen **Eigene Wörter · 1**, **Eigene Wörter · 2** usw., jeweils mit höchstens 20 Wörtern. Die Zuordnung überschreibt keine persönlichen Definitionen und fügt keine gelöschten Einträge erneut hinzu.
 
 ## Auf GitHub Pages veröffentlichen
 
@@ -28,13 +40,13 @@ Die erste Installation benötigt Internet. Das Öffnen über `http://192.168.…
 Die Ausgangssammlung stammt weiterhin aus diesen JSON-Dateien:
 
 - `database/words.json`: `[{ "word": "eloquent", "definition": "Sprachlich gewandt und überzeugend" }]`
-- `database/synonyms.json`: `[{ "word": "eloquent", "synonyms": ["wortgewandt", "redegewandt"] }]`
+- `database/packs.json`: Titel, stabile Kennungen und Wortzuordnungen der fünf Themenpackungen.
 
 Vite nimmt diese Dateien in den Build auf. Die App sendet weder Trainingsantworten noch neue Einträge an einen Server. Neue Einträge werden als JSON im lokalen Webspeicher des Geräts gespeichert. Eine Web-App kann die JSON-Dateien im GitHub-Repository nicht direkt überschreiben.
 
-Unter **Hinzufügen → Deine Sammlung sichern** lässt sich die gesamte Sammlung als `wortschatz-sicherung.json` herunterladen und später importieren. Die Sicherung enthält die Listen `words` und `synonyms`. Beim Import werden neue Wörter ergänzt; vorhandene Einträge bleiben unverändert. Es gibt keine automatische Synchronisierung zwischen Geräten. Gelöschte Websitedaten oder vom Betriebssystem freigegebener Webspeicher können lokale Einträge und Offline-Dateien entfernen. Sichere deine eigenen Einträge daher regelmäßig in „Dateien“.
+Unter **Hinzufügen → Deine Sammlung sichern** lässt sich die gesamte Sammlung als `wortschatz-sicherung.json` herunterladen und später importieren. Die Sicherung enthält die Liste `words`. Ältere Sicherungen bleiben importierbar; ehemalige Synonymdaten werden ignoriert. Beim Import werden neue Wörter ergänzt; vorhandene Einträge bleiben unverändert. Es gibt keine automatische Synchronisierung zwischen Geräten. Gelöschte Websitedaten oder vom Betriebssystem freigegebener Webspeicher können lokale Einträge und Offline-Dateien entfernen. Sichere deine eigenen Einträge daher regelmäßig in „Dateien“.
 
-Nach dem ersten Speichern verwendet das Gerät seine eigene vollständige Sammlung. Normale Änderungen an den Ausgangsdateien auf GitHub ersetzen diese nicht. Neue Sammlungen können über die Importfunktion ergänzt werden. Ausnahme: Die ausdrücklich gewünschte Sammlungsrevision vom 03.10.2026 ersetzt einmalig die gesamte lokale Wörterliste durch 95 neue Einträge; die Synonyme bleiben erhalten. Einzelheiten stehen in `database/README.md`.
+Nach dem ersten Speichern verwendet das Gerät seine eigene vollständige Sammlung. Normale Änderungen an den Ausgangsdateien auf GitHub ersetzen diese nicht. Die Packungseinteilung erhält die vorhandenen Wörter und entfernt nur die früheren Synonymdaten. Die ausdrücklich gewünschte Wörterrevision vom 03.10.2026 bleibt für Installationen aktiv, die dieses ältere Update noch nicht geladen haben. Einzelheiten stehen in `database/README.md`.
 
 ## Lokal entwickeln und prüfen
 
@@ -50,7 +62,7 @@ Das Frontend funktioniert ohne Backend. Der Entwicklungsserver installiert keine
 
 ```powershell
 npm run lint
-node --test src/quiz.test.js src/storage.test.js
+node --test src/quiz.test.js src/storage.test.js src/packs.test.js
 npm run build
 node --test pwa.test.js
 npm run preview

@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Wortschatz-Trainer",
   "short_name": "Wortschatz",
-  "description": "Wörter, Definitionen und Synonyme trainieren",
+  "description": "Wörter in thematischen Packungen trainieren und nachschlagen",
   "lang": "de",
   "start_url": "./",
   "scope": "./",

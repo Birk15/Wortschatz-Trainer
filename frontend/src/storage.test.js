@@ -2,70 +2,72 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createCollectionStore } from './storage.js';
 
-const seed = { words: [{ word: 'präzise', definition: 'Genau' }], synonyms: [{ word: 'schnell', synonyms: ['rasch', 'flink'] }] };
+const seed = { words: [{ word: 'präzise', definition: 'Genau' }] };
 function memory() {
   const values = new Map();
   return { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
 }
 
-test('seeds remain unchanged and new words survive a new store instance', () => {
+test('new words persist and duplicates are rejected', () => {
   const storage = memory();
   const store = createCollectionStore(storage, seed);
-  store.add('words', { word: ' mutig ', definition: 'Tapfer' });
+  store.add({ word: ' mutig ', definition: 'Tapfer' });
   assert.equal(createCollectionStore(storage, seed).read().words[1].word, 'mutig');
   assert.equal(seed.words.length, 1);
-  assert.throws(() => store.add('words', { word: 'MUTIG', definition: 'Tapfer' }), /bereits/);
+  assert.throws(() => store.add({ word: 'MUTIG', definition: 'Tapfer' }), /bereits/);
 });
 
-test('invalid synonyms and storage failures never claim success', () => {
+test('invalid words and storage failures never claim success', () => {
   const store = createCollectionStore(memory(), seed);
-  for (const synonyms of [[], ['rasch', ' RASCH '], ['schnell'], [' ']]) {
-    assert.throws(() => store.add('synonyms', { word: 'schnell', synonyms }));
+  for (const word of ['', ' ', 'x'.repeat(101)]) {
+    assert.throws(() => store.add({ word, definition: 'Test' }));
   }
+  assert.throws(() => store.add({ word: 'neu', definition: '' }));
   const unavailable = createCollectionStore({ getItem: () => null, setItem: () => { throw new Error('Quota'); } }, seed);
-  assert.throws(() => unavailable.add('words', { word: 'neu', definition: 'Test' }), /Speichern/);
+  assert.throws(() => unavailable.add({ word: 'neu', definition: 'Test' }), /Speichern/);
 });
 
-test('JSON export/import preserves entries, adds missing ones, and validates before writing', () => {
+test('word-only and legacy backups import without losing existing definitions', () => {
   const store = createCollectionStore(memory(), seed);
-  const backup = JSON.parse(JSON.stringify(store.read()));
-  backup.words[0].definition = 'Existing data must not change';
-  backup.words.push({ word: 'neu', definition: 'Neuer Eintrag' });
+  const backup = { words: [{ word: 'präzise', definition: 'Changed' }, { word: 'neu', definition: 'Test' }], synonyms: 'ignored legacy field' };
   assert.equal(store.import(backup), 1);
   assert.equal(store.read().words[0].definition, 'Genau');
-  assert.equal(store.import(backup), 0);
+  assert.equal(store.import({ words: backup.words }), 0);
+  assert.deepEqual(Object.keys(store.read()), ['words']);
   const before = store.read();
-  assert.throws(() => store.import({ words: [{ word: '', definition: 'Bad' }], synonyms: [] }));
+  assert.throws(() => store.import({ words: [{ word: '', definition: 'Bad' }] }));
   assert.deepEqual(store.read(), before);
 });
 
-test('corrupt stored data is not overwritten', () => {
+test('legacy storage loses synonyms but retains every personal word and revision', () => {
+  const storage = memory();
+  const words = [...seed.words, { word: 'persönlich', definition: 'Mein Eintrag' }];
+  storage.setItem('wortschatz.collection.v1', JSON.stringify({ words, synonyms: [{ word: 'alt', synonyms: ['früher'] }], wordsRevision: '2026-10-03' }));
+  const store = createCollectionStore(storage, seed, '2026-10-03');
+  assert.deepEqual(store.read(), { words });
+  const persisted = JSON.parse(storage.getItem('wortschatz.collection.v1'));
+  assert.equal('synonyms' in persisted, false);
+  assert.equal(persisted.wordsRevision, '2026-10-03');
+  assert.deepEqual(createCollectionStore(storage, seed, '2026-10-03').read().words, words);
+});
+
+test('corrupt data and failed migrations leave previous storage intact', () => {
   let writes = 0;
   const store = createCollectionStore({ getItem: () => '{broken', setItem: () => { writes++; } }, seed);
-  assert.throws(() => store.add('words', { word: 'neu', definition: 'Test' }), /nicht gelesen/);
+  assert.throws(() => store.read(), /nicht gelesen/);
   assert.equal(writes, 0);
+  const raw = JSON.stringify({ ...seed, synonyms: [] });
+  const unavailable = createCollectionStore({ getItem: () => raw, setItem: () => { throw new Error('Quota'); } }, seed, '2026-10-03');
+  assert.throws(() => unavailable.read(), /Speichern/);
 });
 
-test('a word-list revision replaces existing words once and preserves all synonyms', () => {
+test('historical explicit word replacement still applies only once', () => {
   const storage = memory();
-  const oldStore = createCollectionStore(storage, seed);
-  oldStore.add('words', { word: 'alt', definition: 'Alter Eintrag' });
-  oldStore.add('synonyms', { word: 'mutig', synonyms: ['tapfer'] });
-  const previousSynonyms = oldStore.read().synonyms;
-  const updatedSeed = { words: [{ word: 'katalogisieren', definition: 'Geordnet erfassen' }], synonyms: [] };
-  const updated = createCollectionStore(storage, updatedSeed, '2026-10-03');
-  assert.deepEqual(updated.read().words, updatedSeed.words);
-  assert.deepEqual(updated.read().synonyms, previousSynonyms);
-  updated.add('words', { word: 'später', definition: 'Nach dem Wechsel hinzugefügt' });
-  const reopened = createCollectionStore(storage, updatedSeed, '2026-10-03');
-  assert.equal(reopened.read().words.length, 2);
-  assert.deepEqual(reopened.read().synonyms, previousSynonyms);
+  createCollectionStore(storage, seed).add({ word: 'alt', definition: 'Alt' });
+  const newSeed = { words: [{ word: 'katalogisieren', definition: 'Geordnet erfassen' }] };
+  const store = createCollectionStore(storage, newSeed, '2026-10-03');
+  assert.deepEqual(store.read(), newSeed);
+  store.add({ word: 'später', definition: 'Nach dem Wechsel' });
+  assert.equal(createCollectionStore(storage, newSeed, '2026-10-03').read().words.length, 2);
 });
 
-test('failed word-list replacement leaves the previous collection intact', () => {
-  const raw = JSON.stringify(seed);
-  const storage = { getItem: () => raw, setItem: () => { throw new Error('Quota'); } };
-  const store = createCollectionStore(storage, { words: [], synonyms: [] }, '2026-10-03');
-  assert.throws(() => store.read(), /Speichern/);
-  assert.equal(storage.getItem(), raw);
-});

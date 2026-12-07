@@ -6,11 +6,11 @@ import tempfile
 from pathlib import Path
 from threading import RLock
 from fastapi import HTTPException
-from app.schemas.schemas import WordCreate, SynonymCreate
+from app.schemas.schemas import WordCreate
 
 DATA_DIR = Path(__file__).resolve().parents[3] / "database"
 LOCK = RLock()
-MODELS = {"words": WordCreate, "synonyms": SynonymCreate}
+MODELS = {"words": WordCreate}
 
 def read_entries(kind):
     try:

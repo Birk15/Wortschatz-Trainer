@@ -1,6 +1,6 @@
 # Wörterliste vom 03.10.2026
 
-`words.json` enthält 95 Einträge aus der gewünschten neuen Sammlung. Die bisherige Wörterliste wurde ersetzt. `synonyms.json` wurde nicht geändert.
+`words.json` enthält 95 Einträge aus der gewünschten neuen Sammlung. Die bisherige Wörterliste wurde ersetzt. Seit dem Update vom 07.12.2026 gibt es keine Synonymsammlung mehr.
 
 - Wortpaare sind einzelne Aufgaben, etwa „kollektiv“ und „individuell“, „falsifizieren“ und „verifizieren“ sowie „intrinsisch“ und „extrinsisch“.
 - Schreibweisen wurden korrigiert: Autokannibalismus, nuanciert, Prokrastination, Altruismus, Gandhi und alchemistisch.
@@ -19,4 +19,8 @@ Die kurzen Definitionen sind eigenständig formuliert. Nachgeschlagene Quellen z
 
 ## Bestehende Installation
 
-Die Sammlungsrevision `2026-10-03` ersetzt beim ersten Zugriff mit der neuen App-Version auch eine bereits lokal gespeicherte Wörterliste vollständig. Gespeicherte Synonyme bleiben erhalten. Danach hinzugefügte Wörter bleiben ebenfalls erhalten. Dafür muss das iPhone die neue App-Version zunächst online laden; gegebenenfalls anschließend alle App-Fenster schließen und die App erneut öffnen.
+Die Sammlungsrevision `2026-10-03` ersetzt bei älteren Installationen einmalig die zuvor gespeicherte Wörterliste. Das Packungsupdate behält diese Revisionsnummer bei und setzt bestehende Wörter deshalb nicht erneut zurück. Ehemalige Synonymdaten werden aus dem lokalen Speicher entfernt. Dafür muss das iPhone die neue App-Version zunächst online laden; gegebenenfalls anschließend alle App-Fenster schließen und die App erneut öffnen.
+
+## Thematische Packungen vom 07.12.2026
+
+`packs.json` ordnet jedes Ausgangswort genau einmal zu. Die ersten vier Packungen enthalten je 20 Wörter, die letzte 15. Die Wortdefinitionen bleiben ausschließlich in `words.json`; Packungen referenzieren sie über das Wort. Persönliche zusätzliche Wörter erhalten automatisch weitere Packungen mit höchstens 20 Wörtern. Training und Wörterübersicht verwenden dieselbe Zuordnung.

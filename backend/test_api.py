@@ -33,16 +33,15 @@ class ApiTests(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
         self.data_dir = Path(self.directory.name)
-        for kind in ("words", "synonyms"):
+        for kind in ("words",):
             (self.data_dir / f"{kind}.json").write_text("[]", encoding="utf-8")
         self.storage = patch.object(database, "DATA_DIR", self.data_dir)
         self.storage.start()
         self.addCleanup(self.storage.stop)
 
-    def test_save_and_read_both_types(self):
+    def test_save_and_read_words(self):
         for kind, endpoint, entry in [
             ("words", "/post_data_w", {"word": "präzise", "definition": "Genau und eindeutig"}),
-            ("synonyms", "/post_data_s", {"word": "schnell", "synonyms": ["rasch", "flink"]}),
         ]:
             self.assertEqual(request("POST", endpoint, entry), (201, entry))
             self.assertEqual(request("GET", f"/get_{kind}"), (200, entry))
@@ -52,9 +51,10 @@ class ApiTests(unittest.TestCase):
     def test_validation(self):
         for body in [{"word": " ", "definition": "Test"}, {"word": "Test", "definition": " "}]:
             self.assertEqual(request("POST", "/post_data_w", body)[0], 422)
-        for values in [[], [" "], ["rasch", " RASCH "], ["schnell"]]:
-            self.assertEqual(request("POST", "/post_data_s", {"word": "schnell", "synonyms": values})[0], 422)
-        self.assertEqual((self.data_dir / "synonyms.json").read_text(), "[]")
+
+    def test_removed_routes(self):
+        self.assertEqual(request("GET", "/get_synonyms")[0], 404)
+        self.assertEqual(request("POST", "/post_data_s", {})[0], 404)
 
     def test_empty_corrupt_and_missing_data(self):
         self.assertEqual(request("GET", "/get_words")[0], 404)

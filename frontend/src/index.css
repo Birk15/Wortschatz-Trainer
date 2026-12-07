@@ -35,6 +35,20 @@ textarea { resize: vertical; }
 .install-help ol { padding-left: 22px; }
 .backup { margin-top: 24px; display: grid; gap: 16px; }
 .backup p { margin: 0; line-height: 1.6; }
+.pack-heading { margin: 24px 0; }
+.pack-heading .hint { margin-top: 8px; }
+.pack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.pack-card { display: flex; flex-direction: column; gap: 14px; text-align: left; background: white; color: #20372f; border: 1px solid #dfe6dd; padding: 24px; box-shadow: 0 4px 14px #223b2508; }
+.pack-card:hover { background: #eaf0e8; border-color: #7e9f87; }
+.pack-title { font-size: 21px; line-height: 1.35; }
+.pack-action { font-size: 13px; color: #456057; margin-top: auto; }
+.back-button { background: #e7ece4; color: #285b40; }
+.back-button:hover { background: #d7e3d4; }
+.word-list { margin: 0 0 24px; }
+.word-list > div { padding: 18px 0; border-bottom: 1px solid #e4eae1; }
+.word-list > div:first-child { padding-top: 0; }
+.word-list dt { font-weight: 750; font-size: 18px; overflow-wrap: anywhere; }
+.word-list dd { margin: 6px 0 0; line-height: 1.65; color: #52665a; }
 button, nav a { min-height: 44px; touch-action: manipulation; }
 .prompt, h2 { overflow-wrap: anywhere; }
 @media (max-width: 560px) {
