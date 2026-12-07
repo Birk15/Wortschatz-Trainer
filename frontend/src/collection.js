@@ -4,7 +4,8 @@ import { createCollectionStore } from './storage';
 import { buildPacks } from './packs';
 
 export function getCollectionStore() {
-  return createCollectionStore(window.localStorage, { words }, '2026-10-03');
+  const addedWords = new Set(['Antlitz', 'degradieren', 'schröpfen', 'indoktrinieren', 'obsolet']);
+  return createCollectionStore(window.localStorage, { words }, '2026-10-03', words.filter(entry => addedWords.has(entry.word)));
 }
 
 export function getPacks() {

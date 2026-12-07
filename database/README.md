@@ -1,6 +1,6 @@
 # Wörterliste vom 03.10.2026
 
-`words.json` enthält 95 Einträge aus der gewünschten neuen Sammlung. Die bisherige Wörterliste wurde ersetzt. Seit dem Update vom 07.12.2026 gibt es keine Synonymsammlung mehr.
+`words.json` enthält 100 Einträge aus der gewünschten neuen Sammlung. Die bisherige Wörterliste wurde ersetzt. Seit dem Update vom 07.12.2026 gibt es keine Synonymsammlung mehr.
 
 - Wortpaare sind einzelne Aufgaben, etwa „kollektiv“ und „individuell“, „falsifizieren“ und „verifizieren“ sowie „intrinsisch“ und „extrinsisch“.
 - Schreibweisen wurden korrigiert: Autokannibalismus, nuanciert, Prokrastination, Altruismus, Gandhi und alchemistisch.
@@ -23,4 +23,8 @@ Die Sammlungsrevision `2026-10-03` ersetzt bei älteren Installationen einmalig 
 
 ## Thematische Packungen vom 07.12.2026
 
-`packs.json` ordnet jedes Ausgangswort genau einmal zu. Die ersten vier Packungen enthalten je 20 Wörter, die letzte 15. Die Wortdefinitionen bleiben ausschließlich in `words.json`; Packungen referenzieren sie über das Wort. Persönliche zusätzliche Wörter erhalten automatisch weitere Packungen mit höchstens 20 Wörtern. Training und Wörterübersicht verwenden dieselbe Zuordnung.
+`packs.json` ordnet jedes Ausgangswort genau einmal zu. Alle fünf Packungen enthalten je 20 Wörter. Die Wortdefinitionen bleiben ausschließlich in `words.json`; Packungen referenzieren sie über das Wort. Persönliche zusätzliche Wörter erhalten automatisch weitere Packungen mit höchstens 20 Wörtern. Training und Wörterübersicht verwenden dieselbe Zuordnung.
+
+## Ergänzung
+
+Antlitz, degradieren, schröpfen (im übertragenen finanziellen Sinn), indoktrinieren und obsolet ergänzen die fünfte Packung auf 20 Wörter. Die fünf Einträge werden auch bestehenden lokalen Sammlungen hinzugefügt; vorhandene eigene Definitionen und andere Wörter bleiben erhalten.

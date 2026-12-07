@@ -7,13 +7,13 @@ const readJson = name => JSON.parse(readFileSync(new URL(`../../database/${name}
 const words = readJson('words');
 const definitions = readJson('packs');
 
-test('95 words occur exactly once in four packs of 20 and one of 15', () => {
+test('100 words occur exactly once in five packs of 20', () => {
   const packs = buildPacks(words, definitions);
-  assert.deepEqual(packs.map(pack => pack.words.length), [20, 20, 20, 20, 15]);
+  assert.deepEqual(packs.map(pack => pack.words.length), [20, 20, 20, 20, 20]);
   assert.equal(new Set(definitions.map(pack => pack.id)).size, definitions.length);
   const assigned = definitions.flatMap(pack => pack.words);
-  assert.equal(assigned.length, 95);
-  assert.equal(new Set(assigned).size, 95);
+  assert.equal(assigned.length, 100);
+  assert.equal(new Set(assigned).size, 100);
   assert.deepEqual([...assigned].sort(), words.map(entry => entry.word).sort());
 });
 
@@ -23,7 +23,7 @@ test('personal words are split into extra packs and custom definitions remain in
   const packs = buildPacks([...custom, ...extra], definitions);
   assert.deepEqual(packs.slice(5).map(pack => pack.words.length), [20, 20, 1]);
   assert.equal(packs[1].words.find(entry => entry.word === 'Tenor').definition, 'Meine Erklärung');
-  assert.equal(packs.flatMap(pack => pack.words).length, 136);
+  assert.equal(packs.flatMap(pack => pack.words).length, 141);
 });
 
 test('missing entries are not reintroduced and empty packs are omitted', () => {

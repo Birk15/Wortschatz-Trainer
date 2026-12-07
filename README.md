@@ -10,9 +10,9 @@ Unter **Wörter abfragen** eine Packung auswählen: Nur ihre Wörter werden zuf�
 2. **Sprache, Denken & Argumentation** – 20 Wörter
 3. **Gesellschaft, Geschichte & Zusammenleben** – 20 Wörter
 4. **Mensch, Psyche & Verhalten** – 20 Wörter
-5. **Eigenschaften, Wandel & Wirkung** – 15 Wörter
+5. **Eigenschaften, Wandel & Wirkung** – 20 Wörter
 
-Alle 95 Ausgangswörter sind genau einmal zugeordnet. Eigene oder importierte Zusatzwörter erscheinen automatisch in zusätzlichen Packungen **Eigene Wörter · 1**, **Eigene Wörter · 2** usw., jeweils mit höchstens 20 Wörtern. Die Zuordnung überschreibt keine persönlichen Definitionen und fügt keine gelöschten Einträge erneut hinzu.
+Alle 100 Ausgangswörter sind genau einmal zugeordnet. Eigene oder importierte Zusatzwörter erscheinen automatisch in zusätzlichen Packungen **Eigene Wörter · 1**, **Eigene Wörter · 2** usw., jeweils mit höchstens 20 Wörtern. Die Zuordnung überschreibt keine persönlichen Definitionen und fügt keine gelöschten Einträge erneut hinzu.
 
 ## Auf GitHub Pages veröffentlichen
 

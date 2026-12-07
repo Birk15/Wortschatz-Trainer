@@ -25,7 +25,7 @@ export function validateCollection(value) {
   return { words };
 }
 
-export function createCollectionStore(storage, seed, wordsRevision = null) {
+export function createCollectionStore(storage, seed, wordsRevision = null, additions = []) {
   function read() {
     const raw = storage.getItem(KEY);
     if (raw === null) return validateCollection(seed);
@@ -39,8 +39,11 @@ export function createCollectionStore(storage, seed, wordsRevision = null) {
     }
     const replaceWords = wordsRevision !== null && stored.wordsRevision !== wordsRevision;
     if (replaceWords) collection.words = validateCollection(seed).words;
+    const known = new Set(collection.words.map(entry => normalize(entry.word)));
+    const missing = additions.map(validateEntry).filter(entry => !known.has(normalize(entry.word)));
+    collection.words.push(...missing);
     // Keep the existing word revision: grouping must not reset personal words.
-    if (replaceWords || Object.hasOwn(stored, 'synonyms')) write(collection);
+    if (replaceWords || missing.length || Object.hasOwn(stored, 'synonyms')) write(collection);
     return collection;
   }
 

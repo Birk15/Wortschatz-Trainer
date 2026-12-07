@@ -70,3 +70,18 @@ test('historical explicit word replacement still applies only once', () => {
   store.add({ word: 'später', definition: 'Nach dem Wechsel' });
   assert.equal(createCollectionStore(storage, newSeed, '2026-10-03').read().words.length, 2);
 });
+
+test('new supplied words reach existing collections without replacing personal definitions', () => {
+  const storage = memory();
+  const old = createCollectionStore(storage, seed, '2026-10-03');
+  old.add({ word: 'Antlitz', definition: 'Meine Erklärung' });
+  old.add({ word: 'persönlich', definition: 'Eigener Eintrag' });
+  const additions = [{ word: 'Antlitz', definition: 'Gesicht' }, { word: 'obsolet', definition: 'Veraltet' }];
+  const updated = createCollectionStore(storage, seed, '2026-10-03', additions);
+  const result = updated.read();
+  assert.equal(result.words.length, 4);
+  assert.equal(result.words.find(entry => entry.word === 'Antlitz').definition, 'Meine Erklärung');
+  assert.ok(result.words.some(entry => entry.word === 'persönlich'));
+  assert.ok(result.words.some(entry => entry.word === 'obsolet'));
+  assert.deepEqual(updated.read(), result);
+});
