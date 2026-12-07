@@ -10,4 +10,3 @@ export function getCollectionStore() {
 export function getPacks() {
   return buildPacks(getCollectionStore().read().words, definitions);
 }
-

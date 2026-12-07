@@ -45,4 +45,3 @@ test('random selection cannot escape the selected pack or immediately repeat', (
   assert.equal(pickWord([words[0]], words[0].word), words[0]);
   assert.throws(() => pickWord([]), /keine Wörter/);
 });
-

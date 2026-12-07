@@ -72,4 +72,3 @@ export function createCollectionStore(storage, seed, wordsRevision = null) {
     },
   };
 }
-

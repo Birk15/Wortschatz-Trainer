@@ -70,4 +70,3 @@ test('historical explicit word replacement still applies only once', () => {
   store.add({ word: 'später', definition: 'Nach dem Wechsel' });
   assert.equal(createCollectionStore(storage, newSeed, '2026-10-03').read().words.length, 2);
 });
-

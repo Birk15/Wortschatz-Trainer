@@ -27,4 +27,3 @@ export function pickWord(words, previous = '', random = Math.random) {
   const pool = candidates.length ? candidates : words;
   return pool[Math.floor(random() * pool.length)];
 }
-

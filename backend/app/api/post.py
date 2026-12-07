@@ -7,5 +7,3 @@ router = APIRouter()
 @router.post("/post_data_w", response_model=WordCreate, status_code=201)
 def post_data_w(entry: WordCreate):
     return add_entry("words", entry)
-
-

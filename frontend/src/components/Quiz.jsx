@@ -39,4 +39,3 @@ export default function Quiz({ words }) {
     <p className="hint">Nur Wörter dieser Packung werden abgefragt. Groß- und Kleinschreibung spielt keine Rolle.</p>
   </section>;
 }
-

@@ -6,5 +6,3 @@ class WordBase(BaseModel):
 
 class WordCreate(WordBase):
     definition: str = Field(min_length=1, max_length=2000)
-
-

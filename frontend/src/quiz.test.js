@@ -11,4 +11,3 @@ test('incorrect and empty word answers are rejected', () => {
   assert.deepEqual(evaluateAnswers(['falsch'], ['richtig']), [false]);
   assert.deepEqual(evaluateAnswers([''], ['richtig']), [false]);
 });
-
